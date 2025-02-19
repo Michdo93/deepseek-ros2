@@ -48,16 +48,27 @@ def get_ros_command_from_ollama(prompt):
     }
 
     try:
-        response = requests.post(OLLAMA_API_URL, json=data, timeout=15)
-        response.raise_for_status()
+        with requests.post(OLLAMA_API_URL, json=data, stream=True, timeout=300) as response:
+            response.raise_for_status()
+            
+            command_output = ""
+            print_info("Generating response... (thinking 🤔)\n")
 
-        result = response.json()
-        command = result.get("response", "").strip()
-        print_debug(f"Raw Ollama response:\n{command}")
+            for line in response.iter_lines():
+                if line:
+                    try:
+                        parsed = json.loads(line.decode("utf-8"))
+                        chunk = parsed.get("response", "")
+                        
+                        if chunk.strip():
+                            command_output += chunk
+                            print(f"{COLOR_CMD}{chunk}{COLOR_RESET}", end="", flush=True)  # Live output
+                        
+                    except json.JSONDecodeError:
+                        print_error("Error parsing JSON from Ollama")
 
-        # Clean up any markdown formatting
-        command = command.replace("`", "").strip()
-        return command if command else None
+            print("\n")  # Newline after completion
+            return command_output.strip() if command_output else None
 
     except requests.exceptions.Timeout:
         print_error("Ollama API timeout - Is the server running?")
