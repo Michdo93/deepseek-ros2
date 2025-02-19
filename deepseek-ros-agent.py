@@ -44,7 +44,7 @@ def get_ros_command_from_ollama(prompt):
             "Return ONLY the command without any explanations. Also, remove any $ signs and bash from the command. "
             "Just ros2 topic pub..."
         ),
-        "stream": False  # Disable streaming for simplicity
+        "stream": True  # Disable streaming for simplicity
     }
 
     try:
