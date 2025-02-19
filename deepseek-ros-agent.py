@@ -13,6 +13,7 @@ COLOR_INFO = "\033[94m"    # Blue
 COLOR_ERROR = "\033[91m"   # Red
 COLOR_RESET = "\033[0m"
 
+# Ollama API configuration  
 OLLAMA_API_URL = "http://localhost:11434/api/generate"
 MODEL_NAME = "deepseek-r1:1.5b"  # Replace with your preferred Ollama model
 
@@ -35,6 +36,7 @@ def get_ros_command_from_ollama(prompt):
     """
     print_debug(f"Sending request to Ollama with prompt: '{prompt}'")
 
+    # Define the JSON payload for the API request
     data = {
         "model": MODEL_NAME,
         "prompt": (
@@ -54,6 +56,7 @@ def get_ros_command_from_ollama(prompt):
             command_output = ""
             print_info("Generating response... (thinking 🤔)\n")
 
+            # Display live output from DeepSeek model thinking
             for line in response.iter_lines():
                 if line:
                     try:
