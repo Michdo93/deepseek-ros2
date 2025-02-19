@@ -14,7 +14,7 @@ COLOR_ERROR = "\033[91m"   # Red
 COLOR_RESET = "\033[0m"
 
 OLLAMA_API_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "deepseek-coder"  # Replace with your preferred Ollama model
+MODEL_NAME = "deepseek-r1:1.5b"  # Replace with your preferred Ollama model
 
 def print_debug(message):
     print(f"{COLOR_DEBUG}[DEBUG] {message}{COLOR_RESET}")
