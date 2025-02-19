@@ -59,7 +59,7 @@ def get_ros_command_from_deepseek(prompt):
                     f"Generate a ROS 2 command that: {prompt}. "
                     "Use ros2 topic pub with geometry_msgs/msg/Twist on /cmd_vel. "
                     "Format as single-line command with YAML syntax for linear and angular components. "
-                    "Return ONLY the command without any explanations."
+                    "Return ONLY the command without any explanations. Also, remove any $ signs and bash from the command. just ros2 topic pub..."
                 )
             }
         ],
